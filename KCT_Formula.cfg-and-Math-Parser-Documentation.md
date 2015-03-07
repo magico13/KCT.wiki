@@ -8,7 +8,7 @@ Secondly, the math parser operates not with the traditional order of operations 
 
 Several functions in addition to the standard operations are made available. These functions (where x and y are any other valid formula constructs) are l(x), L(x), min(x,y), and max(x,y). The lower case “L” function, “l(x)”, computes the natural logarithm of x. Capital “L(x)” computes the log base 10 of x. “min(x,y)” and “max(x,y)” are functions that take the minimum or maximum of the two numbers, x and y, respectively. These can be nested within other functions, for example “min(l(10), L(10))” will take the minimum value of the natural log of 10 and the log base 10 of 10 (which is 1 for the L(10) case).
 
-Several variables are available for most, if not all, functions representing related data from KSP such as vessel cost and mass or number of upgrades purchased. These variables change per function and will be covered in the section for a particular formula. All variables are 1 letter (currently, there isn’t a technical reason for this as multicharacter variables are supported by the parser) and must be framed in square brackets, such as “[N]”. They are replaced with the appropriate value when the parser is called. Note that not all of the formula listed below use every variable available by default; some have more variables exposed than they use.
+Several variables are available for most, if not all, functions representing related data from KSP such as vessel cost and mass or number of upgrades purchased. These variables change per function and will be covered below for each particular formula. All variables are 1 letter (currently, there isn’t a technical reason for this as multicharacter variables are supported by the parser, it's just a design decision) and must be framed in square brackets, such as “[N]”. They are replaced with the appropriate value when the parser is called. Note that not all of the formula listed below use every variable available in their default states; some have more variables exposed than they use.
 
 ---
 **Available formula as of writing (more are being exposed with each update):**
@@ -26,8 +26,8 @@ UpgradeScienceFormula = "min(2^([N]+2) * 1.0, 512)";
 	Variables: N=number of upgrades purchased with science
 
 ResearchFormula = "[N]*0.5/86400";
-	Purpose: Defines how much science is earned for building vessels
-	Variables: N=number of upgrades of Research purchased. Negative means disabled.
+	Purpose: Defines how much science is earned for building vessels. Negative means disabled.
+	Variables: N=number of upgrades of Research purchased
 
 EffectivePartFormula = "min([C]/([I] + ([B]*([U]+1))), [C])";
 	Purpose: Controls the “effective cost” of a part for determining build point values.
