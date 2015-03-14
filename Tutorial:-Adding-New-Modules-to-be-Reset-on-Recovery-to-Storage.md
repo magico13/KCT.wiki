@@ -15,92 +15,94 @@ Open the "before" craft file and the "after" craft file in your favorite editor 
 **BEFORE**
 ````
 MODULE
+{
+	name = RealChuteModule
+	isEnabled = True
+	caseMass = 0.04
+	cutSpeed = 0.5
+	timer = 0
+	mustGoDown = True
+	deployOnGround = False
+	spareChutes = 5
+	initiated = True
+	wait = True
+	armed = False
+	oneWasDeployed = False
+	staged = False
+	launched = False
+	chuteCount = 5
+	PARACHUTE
 	{
-		name = RealChuteModule
-		isEnabled = True
-		caseMass = 0.04
-		cutSpeed = 0.5
-		timer = 0
-		mustGoDown = True
-		deployOnGround = False
-		spareChutes = 5
-		initiated = True
-		wait = True
-		armed = False
-		oneWasDeployed = False
-		staged = False
-		launched = False
-		chuteCount = 5
-		PARACHUTE
-		{
-			material = Nylon
-			preDeployedDiameter = 2.5
-			deployedDiameter = 50
-			minIsPressure = False
-			capOff = False
-			minDeployment = 30000
-			minPressure = 0.01
-			deploymentAlt = 700
-			cutAlt = -1
-			preDeploymentSpeed = 2
-			deploymentSpeed = 6
-			time = 0
-			parachuteName = RC_triple_canopy
-			baseParachuteName = RC_triple_canopy
-			capName = cone
-			preDeploymentAnimation = RC_triple_chute_semi_deploy
-			deploymentAnimation = RC_triple_chute_full_deploy
-			forcedOrientation = 0
-			depState = STOWED
-		}
+		material = Nylon
+		preDeployedDiameter = 2.5
+		deployedDiameter = 50
+		minIsPressure = False
+		capOff = False
+		minDeployment = 30000
+		minPressure = 0.01
+		deploymentAlt = 700
+		cutAlt = -1
+		preDeploymentSpeed = 2
+		deploymentSpeed = 6
+		time = 0
+		parachuteName = RC_triple_canopy
+		baseParachuteName = RC_triple_canopy
+		capName = cone
+		preDeploymentAnimation = RC_triple_chute_semi_deploy
+		deploymentAnimation = RC_triple_chute_full_deploy
+		forcedOrientation = 0
+		depState = STOWED
 	}
+}
 ````
 
 **AFTER**
 ````
 MODULE
+{
+	name = RealChuteModule
+	isEnabled = True
+	caseMass = 0.04
+	cutSpeed = 0.5
+	timer = 0
+	mustGoDown = True
+	deployOnGround = False
+	spareChutes = 5
+	initiated = True
+	wait = True
+	armed = False
+	oneWasDeployed = True
+	staged = False
+	launched = False
+	chuteCount = 5
+	PARACHUTE
 	{
-		name = RealChuteModule
-		isEnabled = True
-		caseMass = 0.04
-		cutSpeed = 0.5
-		timer = 0
-		mustGoDown = True
-		deployOnGround = False
-		spareChutes = 5
-		initiated = True
-		wait = True
-		armed = False
-		oneWasDeployed = True
-		staged = False
-		launched = False
-		chuteCount = 5
-		PARACHUTE
-		{
-			material = Nylon
-			preDeployedDiameter = 2.5
-			deployedDiameter = 50
-			minIsPressure = False
-			capOff = True
-			minDeployment = 30000
-			minPressure = 0.01
-			deploymentAlt = 700
-			cutAlt = -1
-			preDeploymentSpeed = 2
-			deploymentSpeed = 6
-			time = 96.2850604
-			parachuteName = RC_triple_canopy
-			baseParachuteName = RC_triple_canopy
-			capName = cone
-			preDeploymentAnimation = RC_triple_chute_semi_deploy
-			deploymentAnimation = RC_triple_chute_full_deploy
-			forcedOrientation = 0
-			depState = CUT
-		}
+		material = Nylon
+		preDeployedDiameter = 2.5
+		deployedDiameter = 50
+		minIsPressure = False
+		capOff = True
+		minDeployment = 30000
+		minPressure = 0.01
+		deploymentAlt = 700
+		cutAlt = -1
+		preDeploymentSpeed = 2
+		deploymentSpeed = 6
+		time = 96.2850604
+		parachuteName = RC_triple_canopy
+		baseParachuteName = RC_triple_canopy
+		capName = cone
+		preDeploymentAnimation = RC_triple_chute_semi_deploy
+		deploymentAnimation = RC_triple_chute_full_deploy
+		forcedOrientation = 0
+		depState = CUT
 	}
+}
 ````
 
 I've removed the "EVENTS" and "ACTIONS" segments from this example to save space, but they should be identical or nearly identical anyway. We can see that in the "MODULE" section "oneWasDeployed = False" has changed to "oneWasDeployed = True", so we'll want to fix that in our template. In the PARACHUTE section, several things are different: "capOff", "time", and "depState" have all changed and will need reset. Therefore, our template now looks like this:
+
+**Final Template**
 ````
 MODULE
 {
