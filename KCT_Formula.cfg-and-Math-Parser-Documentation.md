@@ -31,11 +31,11 @@ ResearchFormula = "[N]*0.5/86400";
 
 EffectivePartFormula = "min([C]/([I] + ([B]*([U]+1))), [C])";
 	Purpose: Controls the “effective cost” of a part for determining build point values.
-	Variables: C=cost, M=wet mass, m=dry mass, U=part tracker, O=overall multiplier, I=inventory effect (0 if not in inv), B=build effect
+	Variables: C=cost, c=dry cost, M=wet mass, m=dry mass, U=part tracker, O=overall multiplier, I=inventory effect (0 if not in inv), B=build effect
 
 ProceduralPartFormula = "(([C]-[A]) + ([A]*10/max([I],1))) / max([B]*([U]+1),1)";
 	Purpose: Controls the “effective cost” of procedural parts.
-	Variables: C=cost, A=cost covered by inv, M=wet mass, m=dry mass, U=part tracker, O=overall multiplier, I=inventory effect (0 if not in inv), B=build effect
+	Variables: C=cost, c=dry cost, A=cost covered by inv, M=wet mass, m=dry mass, U=part tracker, O=overall multiplier, I=inventory effect (0 if not in inv), B=build effect
 
 BPFormula = "([E]^(1/2))*2000*[O]";
 	Purpose: Determines the actual BP value of a craft from the total effective cost.
