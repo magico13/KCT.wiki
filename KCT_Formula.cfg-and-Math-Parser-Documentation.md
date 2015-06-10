@@ -41,7 +41,7 @@ BPFormula = "([E]^(1/2))*2000*[O]";
 	Purpose: Determines the actual BP value of a craft from the total effective cost.
 	Variables: E=total effective cost, O=overall multiplier
 
-KSCUpgradeFormula = "([C]^(1/2))*2000*[O]";
+KSCUpgradeFormula = "([C]^(1/2))*1000*[O]";
 	Purpose: Defines the BP value for KSC building upgrades
 	Variables: C=upgrade cost, O=overall multiplier
 
