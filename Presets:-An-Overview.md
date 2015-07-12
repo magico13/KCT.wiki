@@ -122,5 +122,6 @@ Here you must define a few things about your Preset.
 
 If you see a warning that a Preset with that short name already exists, it is alerting you that you'll be overwriting an existing Preset and you should select a new short name. If there is no Save button and you see this warning, that means the existing Preset does not allow for it to be overwritten and you MUST select a new short name to save the current Preset. The prevents you from accidentally overwriting default settings, but allows you to overwrite your own Presets. To disable overwriting a Preset you must alter the Preset file itself, out of game.
 
+**Presets are saved to the GameData/KerbalConstructionTime/KCT_Presets folder as *shortname*.cfg**
 
 See (the Preset internals page) this page for more information about the "behind the scenes" of the Presets system.
