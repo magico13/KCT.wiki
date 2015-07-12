@@ -1,14 +1,29 @@
-Kerbal Construction Time Math Parser and Preset Formulas
-
+## Overview
 As you may or may not be aware, many of the formula that control aspects of KCT’s calculations for time or costs are directly modifiable as part of the Presets system. Parameters such as the cost of purchasing upgrades, the rate that tech nodes unlock, and even the build point algorithms themselves can be redefined and tweaked. These formula have several peculiarities and restrictions, which this document aims to explain.
 
-Firstly, the operations available are restricted to +, -, \*, /, ^ (meaning exponent), and % (meaning modulus and only for integers).
 
-Secondly, the math parser operates not with the traditional order of operations (PEMDAS), but instead formula are parsed from left to right. This means a string such as “1+1\*2” will be evaluated to “4” (as 1+1=2 and 2\*2=4) rather than “3” if parsed using order of operations. There are two ways to get around this restriction. The first is to arrange your formula such that the order you want is the order it is parsed, in this case by moving the multiplication to be first, ie “1\*2+1” which will evaluate to “3”. When that isn't an option, parenthesis can be used to evaluate the contents first, ie “1+(1\*2)” will be evaluated to “3”.
+### Available Operators
+The operations available are restricted to +, -, \*, /, ^ (meaning exponent), and % (meaning modulus and only for integers).
 
-Several functions in addition to the standard operations are made available. These functions (where x and y are any other valid formula constructs) are l(x), L(x), min(x,y), max(x,y), sign(x), and abs(x). The lower case “L” function, “l(x)”, computes the natural logarithm of x. Capital “L(x)” computes the log base 10 of x. “min(x,y)” and “max(x,y)” are functions that take the minimum or maximum of the two numbers, x and y, respectively. "sign(x)" is either +1 or -1 based on the sign of the argument, with 0 treated as being positive. "abs(x)" takes the absolute value of the argument. These can be nested within other functions, for example “min(l(10), L(10))” will take the minimum value of the natural log of 10 and the log base 10 of 10 (which is 1 for the L(10) case).
+### Order of Operations (or lack thereof)
 
-Several variables are available for most, if not all, functions representing related data from KSP such as vessel cost and mass or number of upgrades purchased. These variables change per function and will be covered below for each particular formula. All variables are 1 letter (currently, there isn’t a technical reason for this as multicharacter variables are supported by the parser, it's just a design decision) and must be framed in square brackets, such as “[N]”. They are replaced with the appropriate value when the parser is called. Note that not all of the formula listed below use every variable available in their default states; some have more variables exposed than they use.
+The math parser operates not with the traditional order of operations (PEMDAS), but instead formula are parsed from left to right. This means a string such as “1+1\*2” will be evaluated to “4” (as 1+1=2 and 2\*2=4) rather than “3” if parsed using order of operations. There are two ways to get around this restriction. The first is to arrange your formula such that the order you want is the order it is parsed, in this case by moving the multiplication to be first, ie “1\*2+1” which will evaluate to “3”. When that isn't an option, parenthesis can be used to evaluate the contents first, ie “1+(1\*2)” will be evaluated to “3”.
+
+### Available Function Operations
+
+Several functions in addition to the standard operations are made available. These functions (where x and y are any other valid formula constructs) are:
+- l(x) = natural log of x
+- L(x) = log base 10 of x
+- min(x,y) = either x or y, whichever is lower (more negative)
+- max(x,y) = either x or y, whichever is higher (more positive)
+- sign(x) = 1 if x>=0 and -1 if x<0
+- abs(x) = x if x>=0 or -x if x<0 (the magnitude of x)
+
+Functions can be nested within other functions, for example “min(l(10), L(10))” will take the minimum value of the natural log of 10 and the log base 10 of 10 (which is 1 for the L(10) case).
+
+### Variables
+
+Several variables are available for most, if not all, functions representing related data from KSP such as vessel cost and mass or number of upgrades purchased. These variables change per function and will be covered below for each particular formula. **All variables must be framed in square brackets**, such as “[N]” (without quotes). They are replaced with the appropriate value when the parser is called. Note that not all of the formula listed below use every variable available in their default states; some have more variables exposed than they use.
 
 ---
 **Available formula as of KCT v1.2 (more are being exposed with each update):**
