@@ -74,7 +74,7 @@ These are the "quick and simple" ways to control how long most things take in KC
 **Rollout-Reconditioning Split** : This slider determines how much of the reconditioning/rollout time should be spent on rollout vs reconditioning (before launch as opposed to after launch). Rollout and Reconditioning have one total value that is calculated and then split between them according to this value.
 
 ### General Settings
-These are not part of any Preset but are instead are global settings that are saved in the KCT_Settings.cfg file. **They affect all saves!**
+These are not part of any Preset but are instead are global settings that are saved in the KCT_Config.txt file. **They affect all saves!**
 
 **Max Timewarp** : If you want to have the Warp To Complete buttons use a lower maximum warp, you can set that here (for instance, if you have epilepsy the Sun rising and setting rapidly in the Space Center scene can trigger an attack, so you might lower it [or time warp in the Tracking Station])
 
@@ -99,4 +99,28 @@ Because these are quite intricate in comparison to other settings, they are outl
 
 ## Saving your new Preset for use in other saves/sharing with others
 
-Now that you've customized your Preset how you'd like, you'll want to save it for future use. This is quite easy to do.
+Now that you've customized your Preset how you'd like, you'll want to save it for future use. This is quite easy to do, simply press the Save As New Preset button in the bottom left of the Presets GUI and a new window will pop up to let you name and save your Preset (image below)
+
+![Save Preset](http://i.imgur.com/jLbfwU0.png)
+
+Here you must define a few things about your Preset.
+
+**Preset name** : What your Preset's name will be (only displayed when selected)
+
+**Preset short name** : How your Preset is tracked internally, and the name that is displayed in the list with the other Presets.
+
+**Preset author(s)** : Put your name here. You did all the work, you should get the credit!
+
+**Preset description** : Use this space to give a short description about your Preset. It might be something like "Makes KCT use realistic time scales"
+
+**Show in X Games** : You can choose whether or not your Preset should appear in the list in each game mode.
+
+**Save** : Save the Preset.
+
+**Cancel** : Close without saving.
+
+
+If you see a warning that a Preset with that short name already exists, it is alerting you that you'll be overwriting an existing Preset and you should select a new short name. If there is no Save button and you see this warning, that means the existing Preset does not allow for it to be overwritten and you MUST select a new short name to save the current Preset. The prevents you from accidentally overwriting default settings, but allows you to overwrite your own Presets. To disable overwriting a Preset you must alter the Preset file itself, out of game.
+
+
+See (the Preset internals page) this page for more information about the "behind the scenes" of the Presets system.
