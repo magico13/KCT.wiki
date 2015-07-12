@@ -124,4 +124,4 @@ If you see a warning that a Preset with that short name already exists, it is al
 
 **Presets are saved to the GameData/KerbalConstructionTime/KCT_Presets folder as *shortname*.cfg**
 
-See (the Preset internals page) this page for more information about the "behind the scenes" of the Presets system.
+See the [Preset internals page](https://github.com/magico13/KCT/wiki/Presets:-Internals) for more information about the "behind the scenes" of the Presets system.
