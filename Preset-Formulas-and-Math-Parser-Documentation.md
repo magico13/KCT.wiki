@@ -3,7 +3,13 @@ As you may or may not be aware, many of the formula that control aspects of KCTâ
 
 
 ### Available Operators
-The operations available are restricted to +, -, \*, /, ^ (meaning exponent), and % (meaning modulus and only for integers).
+The operations available are restricted to:
+- **+** (addition)
+- **-** (subtraction)
+- \* (multiplication)
+- **/** (division)
+- **^** (exponent) 
+- **%** (integer modulus)
 
 ### Order of Operations (or lack thereof)
 
@@ -12,6 +18,7 @@ The math parser operates not with the traditional order of operations (PEMDAS), 
 ### Available Function Operations
 
 Several functions in addition to the standard operations are made available. These functions (where x and y are any other valid formula constructs) are:
+- ( and ) = parenthesis. Anything inside is computed first, as soon as they are encountered
 - l(x) = natural log of x
 - L(x) = log base 10 of x
 - min(x,y) = either x or y, whichever is lower (more negative)
