@@ -63,13 +63,13 @@ These are the "quick and simple" ways to control how long most things take in KC
 
 **Overall Multiplier** : The "Master Switch" for nearly ever time formula. Generally, doubling this doubles how long everything takes, and halving it makes everything take half as long.
 
-**Build Effect** : Defines how much using the same parts across builds should reduce build times (encourages using similar designs). In "Default" this multiplied by the number of times a part is used is in the denominator of the BP formula.
+**Build Effect** : Defines how much using the same parts across builds should reduce build times (encourages using similar designs). In "Default" this multiplied by the number of times a part is used is in the denominator of the BP formula (the formula that determines how many Build Points, aka BP, a vessel costs. Essentially the number of Kerbal-hours required to build the vessel)
 
 **Inventory Effect** : Defines how much of an effect using parts from the Inventory should have on build times. In "Default" this is in the denominator of the BP formula. It is 0 if the part is not being used from the Inventory.
 
-**Reconditioning Effect** : Defines how the BP of reconditioning and rollout is affected by mass.
+**Reconditioning Effect** : Defines how the Build Point cost of reconditioning and rollout is affected by mass.
 
-**Max Reconditioning** : Defines a maximum BP value for reconditioning and rollout.
+**Max Reconditioning** : Defines a maximum Build Point value for reconditioning and rollout.
 
 **Rollout-Reconditioning Split** : This slider determines how much of the reconditioning/rollout time should be spent on rollout vs reconditioning (before launch as opposed to after launch). Rollout and Reconditioning have one total value that is calculated and then split between them according to this value.
 
