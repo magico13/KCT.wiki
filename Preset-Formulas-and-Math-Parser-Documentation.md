@@ -76,7 +76,7 @@ BuildRateFormula = "(([I]+1)*0.05*[N] + max(0.1-[I], 0))*sign(2*[L]-[I]+1)"
 	Variables: N=num upgrades, I=rate index (0 based), L=VAB/SPH upgrade level, R=R&D level, S=Number of unlocked tech nodes 
 	Note: This uses some tricks to achieve various goals. First, the max() section sets the first build rate to start at 0.1 and all the others to start at 0. Second, the *sign() section limits the number of rates you can have based on the VAB upgrade level (2 rates at level 0, 4 rates at 1, 6 at 2). It works because a negative rate is considered "disabled"
 
-SimCostFormula = "max([C]/50000 * ([PM]/[KM]) * ([S]/10 + 1) * ([A]/10 + 1) * ([L]^0.5) * 100, 1000)" 
+SimCostFormula = "max([C]/50000 * min([PM]/[KM], 80) * ([S]/10 + 1) * ([A]/10 + 1) * ([L]^0.5) * 100, 500)" 
 	Purpose: Defines the cost of simulations around a planetary body
 	Variables: M=body mass, PM = parent mass, A = presence of atmosphere (1 or 0), m = mass of vessel, C = cost of vessel, s = # times simulated this editor session, SMA = ratio parent planet SMA to Kerbin SMA, L = Simulation length in seconds, KM = Kerbin Mass, S = 1/0 if a satellite(moon)
 	
@@ -91,4 +91,9 @@ UpgradeResetFormula = "2*([N]+1)"
 InventorySaleFormula = "([V]+[P] / 10000)^(0.5)"
 	Purpose: Gives the *total* number of upgrade points received for clearing out the inventory
 	Variables: V=Current Inventory value in funds, P=Value of all previous cleared inventories combined
+
+RolloutCostFormula = "0"
+	Purpose: Adds a cost for rolling out a vessel (requested by RP-0 devs) which is taken in 10% increments at each 10% of time. If you can't afford it, rollout is halted.
+	Variables: M=Vessel loaded mass, m=vessel empty mass, C=vessel loaded cost, c=vessel empty cost, BP=vessel BPs, E=editor level, L=launch site level (pad), VAB=1 if VAB craft, 0 if SPH
+
 ```
