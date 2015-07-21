@@ -67,9 +67,9 @@ KSCUpgradeFormula = "([C]^(1/2))*1000*[O]"
     Purpose: Defines the BP value for KSC building upgrades
     Variables: C=upgrade cost, O=overall multiplier
 
-ReconditioningFormula = "min([M]*[O]*[E], [X])"
+ReconditioningFormula = "min([M]*[O]*[E], [X])*abs([RE]-[S])"
     Purpose: Defines the BP value of reconditioning, rollout, and recovery items.
-    Variables: M=total mass of vessel, O=overall multiplier, E=reconditioning effect setting, X=maximum reconditioning setting
+    Variables: O=overall multiplier, E=reconditioning effect setting, X=maximum reconditioning setting, M=loaded vessel mass, m=empty vessel mass, C=loaded vessel cost, c=empty vessel cost, VAB=1 if a VAB vessel (useless currently), BP=total vessel BP, L=launch facility upgrade level, EL=Editor upgrade level, RE=1 if reconditioning or 0 if rollout/rollback/recovery, S=Rollout/Recon split (between 0 and 1)
 
 BuildRateFormula = "(([I]+1)*0.05*[N] + max(0.1-[I], 0))*sign(2*[L]-[I]+1)"
 	Purpose: Defines build rates and how they change with upgrades
@@ -94,6 +94,6 @@ InventorySaleFormula = "([V]+[P] / 10000)^(0.5)"
 
 RolloutCostFormula = "0"
 	Purpose: Adds a cost for rolling out a vessel (requested by RP-0 devs) which is taken in 10% increments at each 10% of time. If you can't afford it, rollout is halted.
-	Variables: M=Vessel loaded mass, m=vessel empty mass, C=vessel loaded cost, c=vessel empty cost, BP=vessel BPs, E=editor level, L=launch site level (pad), VAB=1 if VAB craft, 0 if SPH
+	Variables: M=Vessel loaded mass, m=vessel empty mass, C=vessel loaded cost, c=vessel empty cost, BP=vessel BPs, EL=editor level, L=launch site level (pad), VAB=1 if VAB craft, 0 if SPH (useless currently)
 
 ```
