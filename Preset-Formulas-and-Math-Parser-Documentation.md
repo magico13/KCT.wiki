@@ -36,7 +36,7 @@ Several variables are available for most, if not all, functions representing rel
 **Available formula as of KCT v1.2 (more are being exposed with each update):**
 ```
 NodeFormula = "2^([N]+1) / 86400"
-    Purpose: Defines the rate at which tech nodes are progressed
+    Purpose: Defines the rate at which tech nodes are progressed. Negative means disabled.
     Variables: N=number of Development upgrades, S=cost of a node in science points, R=R&D center level (0-2), O=Overall multiplier, I=index in list (if not applied equally to all tech items, buttons appear to let the user reorganize the list)
 
 UpgradeFundsFormula = "min(2^([N]+4) * 1000, 1024000)"
