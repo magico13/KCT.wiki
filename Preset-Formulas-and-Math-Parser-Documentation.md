@@ -119,9 +119,11 @@ TPiL = Total number of "Pilot" levels for all living Kerbals (Available and Assi
 TEnL = Total number of "Engineer" levels for all living Kerbals
 TScL = Total number of "Scientist" levels for all living Kerbals
 
+```
 
 Example: You have 3 pilots (a level 1 and a level 3 at KSC and a level 2 on a ship), 2 engineers (a level 3 at KSC and a level 4 on a ship), and 1 scientist (a level 2 on a ship somewhere). This would be the breakdown (sorted by class):
 
+```
 Pilots: PiK = 2, TPiK = 3, PiL = 4, TPiL = 6
 Engineers: EnK = 1, TEnK = 2, EnL = 3, TEnL = 7
 Scientists: ScK = 0, TScK = 1, ScL = 0, TScL = 2
