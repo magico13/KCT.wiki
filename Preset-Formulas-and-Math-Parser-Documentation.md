@@ -33,11 +33,11 @@ Functions can be nested within other functions, for example “min(l(10), L(10))
 Several variables are available for most, if not all, functions representing related data from KSP such as vessel cost and mass or number of upgrades purchased. These variables change per function and will be covered below for each particular formula. **All variables must be framed in square brackets**, such as “[N]” (without quotes). They are replaced with the appropriate value when the parser is called. Note that not all of the formula listed below use every variable available in their default states; some have more variables exposed than they use.
 
 ---
-**Available formula as of KCT v1.2 (more are being exposed with each update):**
+**Available formula as of KCT v1.3 (more are being exposed with each update):**
 ```
 NodeFormula = "2^([N]+1) / 86400"
     Purpose: Defines the rate at which tech nodes are progressed. Negative means disabled.
-    Variables: N=number of Development upgrades, S=cost of a node in science points, R=R&D center level (0-2), O=Overall multiplier, I=index in list (if not applied equally to all tech items, buttons appear to let the user reorganize the list)
+    Variables: N=number of Development upgrades, S=cost of a node in science points, R=R&D center level (0-2), O=Overall multiplier, I=index in list (if not applied equally to all tech items, buttons appear to let the user reorganize the list), All "Crew Variables"
 
 UpgradeFundsFormula = "min(2^([N]+4) * 1000, 1024000)"
     Purpose: Defines the cost of buying upgrades with funds. Negative means disabled.
@@ -49,7 +49,7 @@ UpgradeScienceFormula = "min(2^([N]+2) * 1.0, 512)"
 
 ResearchFormula = "[N]*0.5/86400"
     Purpose: Defines how much science is earned for building vessels. Negative means disabled.
-    Variables: N=number of upgrades of Research purchased, R=R&D center level
+    Variables: N=number of upgrades of Research purchased, R=R&D center level, All "Crew Variables"
 
 EffectivePartFormula = "min([C]/([I] + ([B]*([U]+1))), [C])"
     Purpose: Controls the “effective cost” of a part for determining build point values.
@@ -67,13 +67,13 @@ KSCUpgradeFormula = "([C]^(1/2))*1000*[O]"
     Purpose: Defines the BP value for KSC building upgrades
     Variables: C=upgrade cost, O=overall multiplier
 
-ReconditioningFormula = "min([M]*[O]*[E], [X])*abs([RE]-[S])"
+ReconditioningFormula = "min([M]*[O]*[E], [X])*abs([RE]-[S]) / (3-[L])"
     Purpose: Defines the BP value of reconditioning, rollout, and recovery items.
-    Variables: O=overall multiplier, E=reconditioning effect setting, X=maximum reconditioning setting, M=loaded vessel mass, m=empty vessel mass, C=loaded vessel cost, c=empty vessel cost, VAB=1 if a VAB vessel (useless currently), BP=total vessel BP, L=launch facility upgrade level, EL=Editor upgrade level, RE=1 if reconditioning or 0 if rollout/rollback/recovery, S=Rollout/Recon split (between 0 and 1)
+    Variables: O=overall multiplier, E=reconditioning effect setting, X=maximum reconditioning setting, M=loaded vessel mass, m=empty vessel mass, C=loaded vessel cost, c=empty vessel cost, VAB=1 if a VAB vessel (useless currently), BP=total vessel BP, L=launch facility upgrade level, EL=Editor upgrade level, RE=1 if reconditioning or 0 if rollout/rollback/recovery, S=Rollout/Recon split (between 0 and 1), All "Crew Variables"
 
 BuildRateFormula = "(([I]+1)*0.05*[N] + max(0.1-[I], 0))*sign(2*[L]-[I]+1)"
 	Purpose: Defines build rates and how they change with upgrades
-	Variables: N=num upgrades, I=rate index (0 based), L=VAB/SPH upgrade level, R=R&D level, S=Number of unlocked tech nodes 
+	Variables: N=num upgrades, I=rate index (0 based), L=VAB/SPH upgrade level, R=R&D level, S=Number of unlocked tech nodes, All "Crew Variables"
 	Note: This uses some tricks to achieve various goals. First, the max() section sets the first build rate to start at 0.1 and all the others to start at 0. Second, the *sign() section limits the number of rates you can have based on the VAB upgrade level (2 rates at level 0, 4 rates at 1, 6 at 2). It works because a negative rate is considered "disabled"
 
 SimCostFormula = "max([C]/50000 * min([PM]/[KM], 80) * ([S]/10 + 1) * ([A]/10 + 1) * ([L]^0.5) * 100, 500)" 
@@ -94,6 +94,35 @@ InventorySaleFormula = "([V]+[P] / 10000)^(0.5)"
 
 RolloutCostFormula = "0"
 	Purpose: Adds a cost for rolling out a vessel (requested by RP-0 devs) which is taken in 10% increments at each 10% of time. If you can't afford it, rollout is halted.
-	Variables: M=Vessel loaded mass, m=vessel empty mass, C=vessel loaded cost, c=vessel empty cost, BP=vessel BPs, EL=editor level, L=launch site level (pad), VAB=1 if VAB craft, 0 if SPH (useless currently)
+	Variables: M=Vessel loaded mass, m=vessel empty mass, C=vessel loaded cost, c=vessel empty cost, BP=vessel BPs, EL=editor level, L=launch site level (pad), VAB=1 if VAB craft, 0 if SPH (useless currently), All "Crew Variables"
 
+NewLaunchPadCostFormula = "100000*([N]^3)"
+	Purpose: Defines the cost of purchasing new launchpads.
+	Variables: N=number of existing launchpads (including the default pad)
+```
+
+Note: Several formulas include "Crew Variables". Rather than list them several times above, they are listed once below:
+```
+PiK = Number of "Pilot" Kerbals currently Available at KSC (does not include assigned Kerbals)
+EnK = Number of "Engineer" Kerbals currently Available at KSC
+ScK = Number of "Scientist" Kerbals currently Available at KSC
+
+TPiK = Total number of living "Pilot" Kerbals (Available at KSC and Assigned)
+TEnK = Total number of living "Engineer" Kerbals
+TScK = Total number of living "Scientist" Kerbals
+
+PiL = Total number of "Pilot" Kerbal levels Available at KSC (does not include assigned Kerbals)
+EnL = Total number of "Engineer" Kerbal levels Available at KSC
+ScL = Total number of "Scientist" Kerbal levels Available at KSC
+
+TPiL = Total number of "Pilot" levels for all living Kerbals (Available and Assigned)
+TEnL = Total number of "Engineer" levels for all living Kerbals
+TScL = Total number of "Scientist" levels for all living Kerbals
+
+
+Example: You have 3 pilots (a level 1 and a level 3 at KSC and a level 2 on a ship), 2 engineers (a level 3 at KSC and a level 4 on a ship), and 1 scientist (a level 2 on a ship somewhere). This would be the breakdown (sorted by class):
+
+Pilots: PiK = 2, TPiK = 3, PiL = 4, TPiL = 6
+Engineers: EnK = 1, TEnK = 2, EnL = 3, TEnL = 7
+Scientists: ScK = 0, TScK = 1, ScL = 0, TScL = 2
 ```
